@@ -1,0 +1,191 @@
+/* =====================================================================
+   PWM · Aula 4 · Página-modelo: os estilos
+   ---------------------------------------------------------------------
+   É o CSS do laboratório da aula 3, mais curto. Não precisa de mudar
+   nada aqui para publicar a página.
+   Opcional: escolha as suas cores no bloco ✏️ logo abaixo.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   ✏️ OPCIONAL · As suas cores (variáveis, aula 3)
+   Mude só o que está depois dos dois pontos, por exemplo #9E2A2B.
+   Encontra códigos de cores em htmlcolorcodes.com.
+   Verifique o contraste em webaim.org/resources/contrastchecker:
+   o texto precisa de pelo menos 4,5:1 sobre o fundo.
+   --------------------------------------------------------------------- */
+:root {
+  --cor-texto: #1C2230;      /* o texto */
+  --cor-fundo: #FFFFFF;      /* o fundo da página */
+  --cor-cartao: #FFFDF8;     /* o fundo dos cartões */
+  --cor-linha: #D9D2C3;      /* as linhas e as bordas */
+  --cor-destaque: #9E2A2B;   /* os títulos h2 */
+  --cor-secundaria: #2E5E8C; /* as ligações */
+  --letra: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --espaco: 1rem;
+  --raio: 12px;
+}
+
+
+/* ---------------------------------------------------------------------
+   A base: caixas, letra e imagens que nunca saem do ecrã
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--letra);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.topo,
+main,
+footer {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: var(--espaco);
+}
+
+section {
+  padding-block: 2rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   Tipografia fluida: o h1 cresce com o ecrã, entre um mínimo e um máximo
+   --------------------------------------------------------------------- */
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.2rem + 4vw, 3.5rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
+  color: var(--cor-destaque);
+}
+
+a {
+  color: var(--cor-secundaria);
+}
+
+
+/* ---------------------------------------------------------------------
+   Cabeçalho e rodapé com flexbox (uma linha de coisas)
+   --------------------------------------------------------------------- */
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1rem;
+  border-bottom: 2px solid var(--cor-linha);
+}
+
+.marca {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.topo ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topo a {
+  display: inline-block;
+  padding-block: 0.5rem;   /* área de toque de pelo menos 24 × 24 px (WCAG 2.2, 2.5.8) */
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.topo a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--cor-secundaria);
+  outline-offset: 2px;
+}
+
+footer {
+  padding-block: 2rem;
+  border-top: 2px solid var(--cor-linha);
+  font-size: 0.9375rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   Cartões com grid: 1 coluna no telemóvel, 3 num portátil, sem media query
+   --------------------------------------------------------------------- */
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--espaco);
+}
+
+.cartao {
+  padding: 1.25rem;
+  background: var(--cor-cartao);
+  border: 2px solid var(--cor-linha);
+  border-radius: var(--raio);
+}
+
+.cartao h3 {
+  margin-top: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   Mobile-first: a base acima é o telemóvel.
+   A partir de 48rem (768 px), o destaque fica com texto e imagem lado a lado.
+   --------------------------------------------------------------------- */
+.destaque {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.destaque img {
+  border-radius: var(--raio);
+}
+
+@media (min-width: 48rem) {
+  .destaque {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  section {
+    padding-block: 3rem;
+  }
+}
+
+/* Deslocamento suave para as âncoras do menu, só para quem não pediu menos movimento */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
